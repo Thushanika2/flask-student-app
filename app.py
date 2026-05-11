@@ -40,10 +40,15 @@ def greet(name,age):
     return f"Hi {name}! You are {age} years old"
 
 
-@app.route("/answer/<name>/<age>/<place>/square/<int:number>")
+@app.route("/answer/<name>/<age>/<place>")
 def answer(name,age,place,number):
-    result = number * number
-    return f"Hi {name}! You are {age} years old.I'm from {place}.i know the answer, that is {result}"
+    return f"Hi {name}! You are {age} years old.I'm from {place}."
+
+
+@app.route("/sub/<int:number1>/<int:number2>") 
+def sub(number1,number2): 
+    result = number1 - number2 
+    return f"Substraction is {result}" 
 
 
 if __name__ == "__main__": 
